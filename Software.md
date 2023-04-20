@@ -20,6 +20,31 @@ SkyNet consists of two main parts:
 2. The receiver reads the data package, appends the package RSSI, and prints it out via serial.
 3. The ground software reads the serial printout, parses it into a JSON structure, and plots and displays the data.
 
+  [Onboard Transmitter]          [Receiver]             [Ground Software]
+         Sensors                   (LoRa)                  (Tauri App)
+            |                         |                       |
+            v                         v                       v
+    +----------------+       +----------------+       +----------------+
+    | Interface with |       | Read data      |       | Read serial    |
+    | sensors via    |------>| package &      |------>| printout       |
+    | I2C & collect  |       | append RSSI    |       |                |
+    | data           |       |                |       |                |
+    +----------------+       +----------------+       +----------------+
+                                         |                       |
+                                         v                       v
+                                  +----------------+       +----------------+
+                                  | Print data     |       | Parse into     |
+                                  | package via    |       | JSON structs   |
+                                  | serial         |       |                |
+                                  +----------------+       +----------------+
+                                                                   |
+                                                                   v
+                                                           +----------------+
+                                                           | Plot & display |
+                                                           | data           |
+                                                           +----------------+
+
+
 ### Transmitter Program Logic
 
 The program logic is implemented in the loop function, which executes continuously and performs the following tasks:
