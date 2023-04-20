@@ -12,7 +12,7 @@ The onboard transmitter uses the following sensors to gather data:
 SkyNet consists of two main parts:
 
 1. Hardware components (onboard transmitter and receiver) written in C++ using standard Arduino practices.
-2. Ground software written in JavaScript (& HTML/CSS) using Node.js, wrapped in the Electron framework.
+2. Ground software written in TypeScript using Node.js, Rust, and Tauri.
 
 ### Dataflow
 
