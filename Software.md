@@ -19,7 +19,7 @@ SkyNet consists of two main parts:
 1. The transmitter interfaces with sensors via I2C, collects data, and sends the data in a package via LoRa following the specified package format.
 2. The receiver reads the data package, appends the package RSSI, and prints it out via serial.
 3. The ground software reads the serial printout, parses it into a JSON structure, and plots and displays the data.
-
+```
   [Onboard Transmitter]          [Receiver]             [Ground Software]
          Sensors                   (LoRa)                  (Tauri App)
             |                         |                       |
@@ -43,6 +43,7 @@ SkyNet consists of two main parts:
                                                            | Plot & display |
                                                            | data           |
                                                            +----------------+
+```
 
 
 ### Transmitter Program Logic
